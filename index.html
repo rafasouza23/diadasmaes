@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Dia das Mães</title>
+
+    <!-- IMPORTAÇÃO DAS FONTES (Poppins para títulos mais chamativos e Nunito para textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           VARIÁVEIS DE CORES (Paleta suave, premium com toque de vermelho elegante)
+           ========================================================================== */
+        :root {
+            --rosa-pastel: #fdf3f4;
+            --creme: #fffbfa;
+            --rose-claro: #f4dcdb;
+            --branco: #ffffff;
+            --dourado-suave: #d4b572;
+            --vermelho-suave: #e25e65; /* Toque de vermelho elegante e emocional */
+            --texto-escuro: #5a4a4a;
+            --texto-claro: #8a7a7a;
+            --sombra-suave: 0 15px 35px rgba(90, 74, 74, 0.05);
+            --sombra-envelope: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ==========================================================================
+           RESETS E ESTILOS GERAIS
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--creme);
+            color: var(--texto-escuro);
+            /* TRAVA O SCROLL INICIAL: Impede que o usuário desça antes de clicar no envelope */
+            overflow: hidden; 
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .font-title {
+            /* FONTE MAIS CHAMATIVA: Poppins deixa os títulos mais fortes e modernos */
+            font-family: 'Poppins', sans-serif; 
+        }
+
+        /* ==========================================================================
+           PRIMEIRA PARTE — TELA INICIAL (HERO)
+           ========================================================================== */
+        #hero {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--creme) 0%, var(--rosa-pastel) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            z-index: 10;
+            transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1), filter 2s ease, transform 2s ease;
+        }
+
+        #hero.fade-out {
+            opacity: 0;
+            filter: blur(15px);
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+        /* Container do Envelope */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            animation: pulse-suave 3s infinite ease-in-out;
+            z-index: 2;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03) translateY(-5px);
+        }
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+            background-color: var(--branco);
+            position: relative;
+            border-radius: 8px;
+            box-shadow: var(--sombra-envelope);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #fdfbfb;
+            border-bottom: 90px solid transparent;
+            border-radius: 8px 8px 0 0;
+            z-index: 3;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.02));
+            transition: all 1s ease;
+            transform-origin: top;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid var(--rose-claro);
+            border-right: 140px solid var(--rose-claro);
+            border-top: 90px solid transparent;
+            border-bottom: 90px solid var(--branco);
+            border-radius: 0 0 8px 8px;
+            z-index: 2;
+        }
+
+        .selo {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #e6c27a, var(--dourado-suave));
+            border-radius: 50%;
+            top: 50px;
+            z-index: 4;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .selo::after {
+            content: '♥';
+            color: var(--vermelho-suave);
+            font-size: 20px;
+            animation: pulse-suave 2s infinite ease-in-out;
+        }
+
+        .abra-me {
+            margin-top: 40px;
+            font-size: 1.2rem;
+            color: var(--texto-claro);
+            letter-spacing: 3px;
+            text-transform: lowercase;
+            font-weight: 500;
+            animation: float-text 3s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -50px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--rose-claro);
+            opacity: 0.6;
+            transform: rotate(-45deg);
+            animation: floatUp 10s linear infinite;
+        }
+        .heart-particle::before,
+        .heart-particle::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--rose-claro);
+            border-radius: 50%;
+        }
+        .heart-particle::before { top: -10px; left: 0; }
+        .heart-particle::after { top: 0; left: 10px; }
+
+        /* ==========================================================================
+           SEGUNDA PARTE — TIMELINE E CONTEÚDO PRINCIPAL
+           ========================================================================== */
+        #main-content {
+            display: none;
+            opacity: 0;
+            background-color: var(--creme);
+            padding: 80px 20px 100px 20px;
+            position: relative;
+            transition: opacity 2s ease;
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .timeline-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-header h2 {
+            font-size: 2.8rem;
+            color: var(--texto-escuro);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header-divider {
+            width: 60px;
+            height: 3px;
+            background-color: var(--vermelho-suave);
+            margin: 0 auto;
+            border-radius: 2px;
+            box-shadow: 0 2px 10px rgba(226, 94, 101, 0.3);
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--rosa-pastel), var(--vermelho-suave), var(--dourado-suave), var(--rose-claro));
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 120px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            background-color: var(--branco);
+            border: 3px solid var(--dourado-suave);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 15px rgba(212, 181, 114, 0.4);
+            transition: border-color 0.4s ease, transform 0.4s ease;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -8px;
+            right: auto;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            border-color: var(--vermelho-suave);
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(226, 94, 101, 0.4);
+        }
+
+        .timeline-card {
+            width: 85%;
+            background-color: var(--branco);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--sombra-suave);
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-card {
+            margin-right: 40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-card {
+            margin-left: 40px;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(90, 74, 74, 0.08);
+        }
+
+        /* AJUSTE DAS IMAGENS: Agora a caixa se adapta à altura da foto sem cortar */
+        .card-image-wrapper {
+            width: 100%;
+            height: auto; /* Deixa a altura flexível */
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            background-color: var(--rosa-pastel);
+        }
+
+        .card-image {
+            width: 100%;
+            height: auto; /* Mantém a proporção real da foto sem cortes */
+            display: block; /* Remove espaços em branco indesejados embaixo da imagem */
+            transition: transform 0.8s ease;
+        }
+
+        .timeline-card:hover .card-image {
+            transform: scale(1.03); /* Efeito de zoom levemente ajustado */
+        }
+
+        .card-year {
+            font-family: 'Poppins', sans-serif;
+            color: var(--vermelho-suave);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            color: var(--texto-escuro);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-text {
+            font-size: 1.05rem;
+            color: var(--texto-claro);
+            line-height: 1.7;
+        }
+
+        /* ==========================================================================
+           CONCLUSÃO (FINAL DO SITE)
+           ========================================================================== */
+        .finale-section {
+            text-align: center;
+            padding: 150px 20px;
+            background: linear-gradient(to top, var(--rose-claro), var(--creme));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .finale-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease;
+        }
+
+        .finale-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .finale-title {
+            font-size: 2.5rem;
+            color: var(--texto-escuro);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .finale-text {
+            font-size: 1.2rem;
+            color: var(--texto-claro);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .finale-heart {
+            font-size: 3rem;
+            color: var(--vermelho-suave);
+            animation: pulse-suave 2s infinite ease-in-out;
+            text-shadow: 0 5px 15px rgba(226, 94, 101, 0.3);
+        }
+
+        /* ==========================================================================
+           ANIMAÇÕES (KEYFRAMES)
+           ========================================================================== */
+        @keyframes pulse-suave {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float-text {
+            0% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(-5px); opacity: 1; }
+            100% { transform: translateY(0); opacity: 0.7; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-45deg) scale(1); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-100vh) rotate(15deg) scale(1.5); opacity: 0; }
+        }
+
+        /* ==========================================================================
+           RESPONSIVIDADE (MOBILE)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .timeline-header h2 { font-size: 2.2rem; }
+            
+            .timeline-container::before {
+                left: 30px;
+            }
+
+            .timeline-item, .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 70px;
+                padding-right: 0;
+                width: 100%;
+            }
+
+            .timeline-card, .timeline-item:nth-child(even) .timeline-card, .timeline-item:nth-child(odd) .timeline-card {
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+                left: -48px;
+                right: auto;
+            }
+
+            .card-title { font-size: 1.5rem; }
+            .finale-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =======================================================================
+         PRIMEIRA PARTE — TELA INICIAL (HERO)
+         ======================================================================= -->
+    <section id="hero">
+        <div class="envelope-wrapper" onclick="abrirEnvelope()">
+            <div class="envelope">
+                <div class="selo"></div>
+            </div>
+        </div>
+        <p class="abra-me font-title">abra-me</p>
+    </section>
+
+    <!-- =======================================================================
+         SEGUNDA PARTE — TIMELINE (OCULTA ATÉ CLICAR NO ENVELOPE)
+         ======================================================================= -->
+    <main id="main-content">
+        
+        <div class="timeline-header reveal">
+            <h2 class="font-title">Nossa linha do tempo</h2>
+            <div class="header-divider"></div>
+        </div>
+
+        <div class="timeline-container">
+
+            <!-- FASE 1 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <!-- Substitua pelo link ou caminho da foto -->
+                        <img src="imgs/foto1.jpg" alt="" class="card-image">
+                    </div>
+                    <div class="card-year">Fase 1</div>
+                    <h2 class="card-title font-title">O Início</h2>
+                    <p class="card-text">Desde pequeno, sempre admirei minha mãe e minhas melhores lembranças dessa fase são de nós passando tempo juntos. Ela que com seu amor e carinho me dava atenção, brincando e assistindo comigo meu dvd preferido (Patati & Patatá) infinitas vezes...</p>
+                </div>
+            </div>
+
+            <!-- FASE 2 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <img src="imgs/foto2.jpg" alt="" class="card-image">
+                    </div>
+                    <div class="card-year">Fase 2</div>
+                    <h2 class="card-title font-title">A Infância</h2>
+                    <p class="card-text">Depois, com a chegada do meu maior presente, o irmãozinho que eu tanto pedia, a melhor fase da minha vida chegou, brincar sem preocupações e sempre com o cuidado e afeto que a senhora nos proporcionava, podia dormir tranquilo e com conforto, imaginando as próximas aventuras do dia seguinte.</p>
+                </div>
+            </div>
+
+            <!-- FASE 3 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <img src="imgs/foto3.jpg" alt="" class="card-image">
+                    </div>
+                    <div class="card-year">Fase 3</div>
+                    <h2 class="card-title font-title">Crescendo Juntos</h2>
+                    <p class="card-text">Então na minha pré-adolescência os gostos mudam, brincadeiras se modificam, personalidade amadurece, porém a admiração e o carinho só se renovam, e me tornando um homem, hoje posso ver a mãe incrivel que a senhora sempre foi.</p>
+                </div>
+            </div>
+
+            <!-- FASE 4 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <img src="imgs/foto4.jpg" alt="" class="card-image">
+                    </div>
+                    <div class="card-year">Fase 4</div>
+                    <h2 class="card-title font-title">Amadurecimento</h2>
+                    <p class="card-text">Agora, em uma nova fase, posso perceber o tanto que Deus foi bondoso conosco, nos dando uma família tão amorosa e unida, nessa fase as responsabilidades começam, as escolhas passam a ter peso, mas com a base estruturada que tive dos meus pais, posso sempre fazer as melhores escolhas.</p>
+                </div>
+            </div>
+
+            <!-- FASE 5 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <img src="imgs/foto5.jpg" alt="" class="card-image">
+                    </div>
+                    <div class="card-year">Fase 5</div>
+                    <h2 class="card-title font-title">Hoje e Sempre</h2>
+                    <p class="card-text">Hoje só me resta olhar e admirar o exemplo que a senhora é, uma mãe com maestria, uma cristã com excelência e uma pessoa inspiradora. Eu te amo do fundo do meu coração e quero te afirmar que a senhora fez um ótimo trabalho como mãe.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- =======================================================================
+         TERCEIRA PARTE — CONCLUSÃO EMOCIONANTE
+         ======================================================================= -->
+    <section class="finale-section">
+        <div class="finale-content reveal">
+            <h2 class="finale-title font-title">Feliz Dia das Mães</h2>
+            <p class="finale-text">
+                Nessa data tão especial, fiz essa cartinha como nos velhos tempos, agora uma versão virtual, para recordar que eu estou crescendo e mudando, mas meu amor pela senhora continua igual. Obrigado mãe, por tudo que a senhora tem feito por nós, te amarei de Janeiro a Janeiro.
+            </p>
+            <div class="finale-heart">♥</div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         SCRIPTS
+         ======================================================================= -->
+    <script>
+        function criarCoracoes() {
+            const hero = document.getElementById('hero');
+            const quantidadeCoracoes = 15;
+
+            for (let i = 0; i < quantidadeCoracoes; i++) {
+                let coracao = document.createElement('div');
+                coracao.classList.add('heart-particle');
+                
+                let posicaoX = Math.random() * 100;
+                let atraso = Math.random() * 5;
+                let duracao = 8 + Math.random() * 10;
+                let escala = 0.5 + Math.random() * 0.5;
+
+                coracao.style.left = posicaoX + 'vw';
+                coracao.style.animationDelay = atraso + 's';
+                coracao.style.animationDuration = duracao + 's';
+                coracao.style.transform = `scale(${escala}) rotate(-45deg)`;
+
+                hero.appendChild(coracao);
+            }
+        }
+        
+        window.onload = criarCoracoes;
+
+        function abrirEnvelope() {
+            const hero = document.getElementById('hero');
+            const mainContent = document.getElementById('main-content');
+            const envelope = document.querySelector('.envelope');
+
+            const estiloAba = document.createElement('style');
+            estiloAba.innerHTML = `.envelope::before { transform: rotateX(180deg); z-index: 1; }`;
+            document.head.appendChild(estiloAba);
+
+            setTimeout(() => {
+                hero.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    hero.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    
+                    // LIBERA O SCROLL APÓS A ANIMAÇÃO OCORRER
+                    document.body.style.overflow = 'auto'; 
+
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                        
+                        iniciarScrollReveal();
+                    }, 100);
+
+                }, 1500);
+            }, 600);
+        }
+
+        function iniciarScrollReveal() {
+            const elementosReveal = document.querySelectorAll('.reveal');
+
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach(entrada => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            elementosReveal.forEach(elemento => {
+                observador.observe(elemento);
+            });
+        }
+    </script>
+</body>
+</html>
